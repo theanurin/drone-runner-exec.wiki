@@ -39,3 +39,57 @@ export DRONE_TRACE="true"
 #export DRONE_PLATFORM_ARCH="amd64"
 ./release/${GOOS}/${GOARCH}/drone-runner-exec daemon
 ```
+
+## Make Some Work For Drone
+
+Create a repo and enable it in Drone.
+
+```yaml
+# .drone.yml
+
+type: exec
+kind: pipeline
+name: stage1
+
+node:
+  role: builder
+  builder.type: local
+
+platform:
+  os: darwin
+  arch: arm64
+
+steps:
+- name: welcome
+  commands:
+  - |
+    echo "Run on agent '$$(hostname -s)'"
+- name: hello
+  commands:
+  - |
+    echo "Hello, World!!!"
+
+---
+
+type: exec
+kind: pipeline
+name: stage2
+
+platform:
+  os: darwin
+  arch: arm64
+
+node:
+  role: builder
+  builder.type: local
+
+steps:
+- name: welcome
+  commands:
+  - |
+    echo "Run on agent '$$(hostname -s)'"
+- name: hello
+  commands:
+  - |
+    echo "Hello, World!!!"
+```
